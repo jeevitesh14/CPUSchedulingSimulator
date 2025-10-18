@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CPU Scheduling Simulator</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <h1>CPU Scheduling Simulator</h1>
+        <div class="controls-right">
+            <label class="switch">
+                <input type="checkbox" id="darkToggle">
+                <span class="slider"></span>
+            </label>
+            <span id="modeLabel" class="small">Dark Mode</span>
+        </div>
+    </header>
+
+    <main>
+        <section class="inputs">
+            <div class="row">
+                <label>Number of Processes:</label>
+                <input type="number" id="numProcess" min="1" max="12" value="4">
+                <button id="genBtn">Generate Input Table</button>
+            </div>
+
+            <div id="processTable"></div>
+
+            <div class="row">
+                <label>Select Algorithm:</label>
+                <select id="algorithm">
+                    <option value="fcfs">FCFS</option>
+                    <option value="sjf">SJF (Shortest Job First)</option>
+                    <option value="priority">Priority</option>
+                    <option value="rr">Round Robin</option>
+                </select>
+
+                <div id="quantumDiv" style="display: none;">
+                    <label>Time Quantum:</label>
+                    <input type="number" id="quantum" min="1" value="2">
+                </div>
+
+                <label class="row-inline">
+                    <input type="checkbox" id="animate" checked> Animated Gantt
+                </label>
+
+                <button id="simulateBtn">Simulate</button>
+            </div>
+        </section>
+
+        <section id="resultSection">
+            <div id="result"></div>
+
+            <!-- Dynamic Algorithm Name -->
+            <div id="algoNameLabel" style="text-align:center; font-weight:600; margin-bottom:4px; font-size:16px;">
+                Algorithm: FCFS
+            </div>
+
+            <!-- Gantt chart title -->
+            <h3 id="ganttChartTitle">Gantt Chart</h3>
+
+            <!-- Current simulation time label -->
+            <div id="currentTimeLabel" style="text-align:center; font-weight:600; margin-bottom:4px;">
+                Time: 0
+            </div>
+
+            <canvas id="ganttChart" width="900" height="180"></canvas>
+        </section>
+    </main>
+
+    <footer>
+        <p>Developed by CPU Scheduling Simulator Team</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
